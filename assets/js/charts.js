@@ -78,7 +78,7 @@ export function sunGrid(el, grid, months, hours) {
 // Compass: which way the run faces (arrow points downhill)
 export function compass(el, aspect, strength) {
   const s = 120, c = s / 2, r = 46; const a = aspect * Math.PI / 180;
-  const lab = L(['N', 'E', 'S', 'O'], ['N', 'E', 'S', 'W']);
+  const lab = L('N E S O', 'N E S W').split(' ');
   el.innerHTML = `<svg viewBox="0 0 ${s} ${s}" class="compass" aria-hidden="true">
     <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#2b3b55"/>
     <path d="M${c} ${c - r}v6M${c + r} ${c}h-6M${c} ${c + r}v-6M${c - r} ${c}h6" stroke="#5e6e85"/>

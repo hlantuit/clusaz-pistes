@@ -1,7 +1,7 @@
 // MapLibre map built only from free IGN services and the baked OpenStreetMap layers.
 // The IGN RGE ALTI arrives as float32 GeoTIFF (WMS-R); it is decoded here and re-encoded as Terrain-RGB for the
 // hillshade and the 3D view (same method as corbier-meteo/assets/js/map.js).
-import { L, getLang } from './i18n.js';
+import { L, getLang, locale } from './i18n.js';
 
 const maplibregl = window.maplibregl;
 const WMS = 'https://data.geopf.fr/wms-r', WMTS = 'https://data.geopf.fr/wmts';
@@ -46,7 +46,7 @@ export function createMap(container, { mini = false, center = [6.435, 45.89], zo
   const lidar = `${WMTS}?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png`;
   const map = new maplibregl.Map({
     container, attributionControl: false, maxPitch: 75, cooperativeGestures: !mini ? true : false, interactive: true,
-    locale: getLang() === 'fr' ? { 'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + molette pour zoomer', 'CooperativeGesturesHandler.MacHelpText': '⌘ + molette pour zoomer', 'CooperativeGesturesHandler.MobileHelpText': 'Deux doigts pour déplacer la carte' } : {},
+    locale: getLang() === 'en' ? {} : { 'CooperativeGesturesHandler.WindowsHelpText': L('Ctrl + molette pour zoomer', 'Use Ctrl + scroll to zoom the map'), 'CooperativeGesturesHandler.MacHelpText': L('⌘ + molette pour zoomer', 'Use ⌘ + scroll to zoom the map'), 'CooperativeGesturesHandler.MobileHelpText': L('Deux doigts pour déplacer la carte', 'Use two fingers to move the map') },
     center, zoom, minZoom: 10.5, maxZoom: 17, maxBounds: [[BOUNDS[0] - 0.12, BOUNDS[1] - 0.08], [BOUNDS[2] + 0.12, BOUNDS[3] + 0.08]],
     style: {
       version: 8,
@@ -122,7 +122,7 @@ function locate(map, api, container, onClick) {
   const geo = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true, timeout: 20000 }, trackUserLocation: true, showAccuracyCircle: true, fitBoundsOptions: { maxZoom: 15 } });
   map.addControl(geo, 'bottom-left');
   const pill = document.createElement('button'); pill.type = 'button'; pill.className = 'here'; pill.hidden = true; container.appendChild(pill);
-  const dotOf = c => `<i class="d ${c}"></i>`; const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]); const m = v => `${Math.round(v).toLocaleString(getLang() === 'fr' ? 'fr-FR' : 'en-GB')} m`;
+  const dotOf = c => `<i class="d ${c}"></i>`; const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]); const m = v => `${Math.round(v).toLocaleString(locale())} m`;
   let target = null;
   pill.onclick = () => { if (target && onClick) onClick(target); };
   const show = (html, id = null) => { pill.innerHTML = html; pill.hidden = false; target = id; pill.classList.toggle('link', !!id); };

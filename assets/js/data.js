@@ -37,16 +37,16 @@ export function sunWord(r) {
 export const winterSun = r => (r.sun.hours[0] + r.sun.hours[1] + r.sun.hours[2]) / 3;
 
 export function difficultyWord(r) {
-  if (r.flag > 0) return L(`plus dure que la plupart des ${colourPlural(r.colour)}`, `harder than most ${colourPlural(r.colour)}`);
-  if (r.flag < 0) return L(`plus facile que la plupart des ${colourPlural(r.colour)}`, `easier than most ${colourPlural(r.colour)}`);
-  return L(`typique d’une ${colourName(r.colour)}`, `a typical ${colourName(r.colour)}`);
+  if (r.flag > 0) return L('plus dure que la plupart des {0}', 'harder than most {0}', colourPlural(r.colour));
+  if (r.flag < 0) return L('plus facile que la plupart des {0}', 'easier than most {0}', colourPlural(r.colour));
+  return L('typique d’une {0}', 'a typical {0}', colourName(r.colour));
 }
 export function lengthWord(r) {
   if (r.len >= 3000) return L('très longue', 'very long'); if (r.len >= 1800) return L('longue', 'long');
   if (r.len >= 800) return L('de longueur moyenne', 'medium-length'); return L('courte', 'short');
 }
 export function shapeWord(r) {
-  if (r.walls.length >= 2) return L(`avec ${r.walls.length} murs raides`, `with ${r.walls.length} steep pitches`);
+  if (r.walls.length >= 2) return L('avec {0} murs raides', 'with {0} steep pitches', r.walls.length);
   if (r.walls.length === 1) return L('avec un passage raide', 'with one steep pitch');
   if (r.regularity < 3) return L('très régulière', 'very even');
   if (r.regularity < 5) return L('assez régulière', 'fairly even');
@@ -54,13 +54,13 @@ export function shapeWord(r) {
 }
 // One sentence a beginner can read
 export function summary(r) {
-  if (r.liaison) return L(`Un tronçon de liaison de ${len(r.len)} sans nom sur la carte OSM.`, `A ${len(r.len)} link with no name on the OSM map.`);
+  if (r.liaison) return L('Un tronçon de liaison de {0} sans nom sur la carte OSM.', 'A {0} link with no name on the OSM map.', len(r.len));
   const parts = [
-    L(`Une ${colourName(r.colour)} <strong>${lengthWord(r)}</strong> (${len(r.len)}, ${fmt(r.drop)} m de dénivelé), ${shapeWord(r)}`, `A <strong>${lengthWord(r)}</strong> ${colourName(r.colour)} (${len(r.len)}, ${fmt(r.drop)} m drop), ${shapeWord(r)}`),
-    L(`<strong>${difficultyWord(r)}</strong>`, `<strong>${difficultyWord(r)}</strong>`),
+    L('Une {0} <strong>{1}</strong> ({2}, {3} m de dénivelé), {4}', 'A <strong>{1}</strong> {0} ({2}, {3} m drop), {4}', colourName(r.colour), lengthWord(r), len(r.len), fmt(r.drop), shapeWord(r)),
+    L('<strong>{0}</strong>', '<strong>{0}</strong>', difficultyWord(r)),
     `${sunWord(r).t}`,
   ];
-  const flat = r.flats.length ? L(`; attention, ${r.flats.length > 1 ? r.flats.length + ' replats' : 'un replat'} où il faut parfois pousser`, `; mind ${r.flats.length > 1 ? r.flats.length + ' flat stretches' : 'one flat stretch'} where you may need to push`) : '';
+  const flat = r.flats.length > 1 ? L('; attention, {0} replats où il faut parfois pousser', '; mind {0} flat stretches where you may need to push', r.flats.length) : r.flats.length ? L('; attention, un replat où il faut parfois pousser', '; mind one flat stretch where you may need to push') : '';
   return parts.join(', ') + flat + '.';
 }
 // what a slope feels like, for the glossary and tooltips

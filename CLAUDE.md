@@ -7,6 +7,14 @@ It is a **copy of sybelles-pistes** (`..\sybelles-pistes`, https://github.com/hl
 Sister weather site: clusaz-meteo (`..\clusaz-meteo`); the two link to each other in the top bar. No switch to Les Sybelles.
 Owner: a scientist; answers short, in English; FR is the site default, EN via toggle (`assets/js/i18n.js`, strings as `L('fr','en')`).
 
+## Text and languages (since 7 Dec 2026, phase 1 of `..\clusaz-meteo\docs\plan-merge-and-languages.md`)
+- Every string is `L('fr', 'en', ...args)` with **constant** French and English text; values go in as `{0}`, `{1}`…
+  placeholders (`L('{0} murs', '{0} steep pitches', n)`), never as `${}` inside the strings. Plurals are two calls.
+- Other languages (DE / IT / NL planned) will be dictionaries keyed by the French text, registered with `addDict`;
+  a missing entry falls back to English. Number and date formats go through `LOCALE` / `locale()`.
+- `node scripts/i18n-catalogue.mjs [out.json]` lists every string and fails on an `L()` call with non-constant text.
+- `TEXT=1 node tests/run.mjs . <dir>` also writes each page's text, to diff a refactor before/after.
+
 ## Rules
 1. `git pull --rebase` before starting and before every push (a monthly bot commits `data/`).
 2. After changing `assets/`, `index.html` or `data/`: `sh scripts/bump-version.sh`.

@@ -1,5 +1,6 @@
 // Offline render test: serves the site, answers IGN requests with fixtures, visits every page (FR and EN)
-// and reports console errors. Usage: node tests/run.mjs [root=.] [outdir=shots]   env: VW, VH, LIVE=<url> (test a live site)
+// and reports console errors. Usage: node tests/run.mjs [root=.] [outdir=shots]   env: VW, VH, LIVE=<url> (test a live site),
+// TEXT=1 (also write each page's text to <outdir>/<lang>-<page>.txt, to diff a refactor)
 import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);
 let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(require('node:child_process').execSync('npm root -g').toString().trim() + '/playwright')); }
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
@@ -36,6 +37,7 @@ for (const lang of ['fr', 'en']) {
     await page.waitForTimeout(+(process.env.WAIT || (name === 'home' || name === 'routes' || name === 'run' ? 5000 : 1500)));
     const h1 = await page.$eval('h1', e => e.textContent).catch(() => '(no h1)');
     console.log(lang, name.padEnd(13), h1.slice(0, 70));
+    if (process.env.TEXT) fs.writeFileSync(`${out}/${lang}-${name}.txt`, await page.evaluate(() => [document.title, document.body.innerText].join('\n')));
     if (lang === 'fr' || name === 'run') await page.screenshot({ path: `${out}/${lang}-${name}.png`, fullPage: true, timeout: 60000 });
   }
 }

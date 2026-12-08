@@ -1,3 +1,5 @@
+> **Moved.** This site is now part of [alps-snow](https://hlantuit.github.io/alps-snow/) (https://hlantuit.github.io/alps-snow/la-clusaz/pistes/); this repository only redirects there and is no longer updated. The code and data carry on in https://github.com/hlantuit/alps-snow.
+
 # La Clusaz — les pistes en chiffres
 
 Every ski run of **La Clusaz – Manigod** (Beauregard, Crêt du Loup – L'Aiguille, Balme, L'Étale, Croix-Fry,
